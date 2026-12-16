@@ -165,8 +165,10 @@
       '<rect x="43" y="82" width="14" height="16" rx="5" fill="' + f.skin + '"/>' +
       '<ellipse cx="50" cy="58" rx="20" ry="24" fill="' + f.skin + '"/>' +
       '<path d="M30 56q0-22 20-22t20 22" fill="' + f.skin + '"/>' +
+      '<g class="eyes" style="animation-delay:-' + ((p.id || 0) * 1.37 % 6.2).toFixed(2) + 's">' +
       '<ellipse cx="41" cy="52" rx="3" ry="3.6" fill="#171310"/>' +
       '<ellipse cx="59" cy="52" rx="3" ry="3.6" fill="#171310"/>' +
+      '</g>' +
       '<path d="' + (BROW[f.brow] || BROW.flat) + '" stroke="#2a211a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
       '<path d="' + (MOUTH[f.mouth] || MOUTH.flat) + '" stroke="#2a211a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
       prop + hat + '</svg>';

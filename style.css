@@ -393,3 +393,32 @@ kbd{font-family:var(--mono);border:1px solid var(--line2);border-bottom-width:2p
   .role-list{padding:.35vmin 0}
   .log{max-height:9vmin}
 }
+
+
+/* ---------- polish pass: light, life, depth ---------- */
+.table-surface::after{animation:spotDrift 19s ease-in-out infinite;will-change:transform,opacity;backface-visibility:hidden}
+@keyframes spotDrift{
+  0%,100%{opacity:.92;transform:translateX(-50%) scaleX(1)}
+  50%{opacity:1;transform:translateX(-50%) scaleX(1.06)}
+}
+
+.av-svg .eyes{transform-box:fill-box;transform-origin:center;animation:blink 6.2s infinite}
+#screen-table .av-svg .eyes{animation:none}
+@keyframes blink{0%,95.5%,100%{transform:scaleY(1)}97%,98.2%{transform:scaleY(.08)}}
+
+.card{box-shadow:0 10px 26px rgba(0,0,0,.42),0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,228,175,.09)}
+.card.turn{box-shadow:0 0 0 1px var(--brass),0 0 40px rgba(217,164,65,.26),0 16px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,232,182,.16)}
+.card.picked{box-shadow:0 0 0 1px var(--c),0 0 42px color-mix(in srgb,var(--c) 50%,transparent),0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1)}
+
+.pot-track{border-radius:999px;box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 1px 0 rgba(255,228,175,.07)}
+.pot-track i{border-radius:999px;background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 62%);position:relative}
+.pot-track i:last-of-type{box-shadow:0 0 16px color-mix(in srgb,var(--c) 60%,transparent),inset 0 0 12px rgba(0,0,0,.4)}
+
+.final.win{position:relative;box-shadow:0 0 0 1px rgba(217,164,65,.45),0 0 30px rgba(217,164,65,.14),inset 0 1px 0 rgba(255,228,175,.14)}
+.final.win .rank::before{content:"\2605";display:block;font-size:.9em;color:var(--brass3);line-height:1}
+.final.win .nm{color:var(--brass3);text-shadow:0 0 18px rgba(217,164,65,.35)}
+
+.title-main{text-shadow:0 0 60px rgba(255,208,130,.14),0 6px 30px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){
+  .table-surface::after,.av-svg .eyes{animation:none!important}
+}
