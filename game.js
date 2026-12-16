@@ -19,27 +19,39 @@
   }
   plan = defaultPlan();
 
-  function renderSetup() {
+  function cycleSeat(s, i) {
+    s.mode = s.mode === 'human' ? 'bot' : s.mode === 'bot' ? 'off' : 'human';
+    if (s.mode === 'human' && /^(Vic|Rae|Doe|Kit|Mo|Sunny)$/.test(s.name)) s.name = 'Player ' + (i + 1);
+    UI.sfx.click();
+  }
+
+  function renderSetup(focusIdx) {
     const host = $('#seatGrid');
     host.innerHTML = '';
     plan.forEach(function (s, i) {
       const el = document.createElement('div');
       el.className = 'seat' + (s.mode === 'off' ? ' off' : '');
       el.style.setProperty('--c', s.color);
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', s.name + ': ' + (s.mode === 'human' ? 'person' : s.mode === 'bot' ? 'bot' : 'empty') + '. Press Enter to change.');
       el.innerHTML =
         '<span class="av">' + UI.avatar({ id: i, color: s.color, hat: s.hat, persona: s.persona }) + '</span>' +
         '<input class="nm" data-i="' + i + '" value="' + s.name + '" maxlength="10" aria-label="Seat name">' +
         '<span class="kind">' + (s.mode === 'human' ? 'person' : s.mode === 'bot' ? 'bot' : 'empty') + '</span>' +
-        '<span class="who">' + (s.mode === 'human' ? 'plays with you' : s.mode === 'bot' ? 'plays itself' : 'click to add') + '</span>';
+        '<span class="who">' + (s.mode === 'human' ? 'plays with you' : s.mode === 'bot' ? 'plays itself' : 'add with Enter') + '</span>';
       el.addEventListener('click', function (ev) {
         if (ev.target.tagName === 'INPUT') return;
-        s.mode = s.mode === 'human' ? 'bot' : s.mode === 'bot' ? 'off' : 'human';
-        if (s.mode === 'human' && /^(Vic|Rae|Doe|Kit|Mo|Sunny)$/.test(s.name)) s.name = 'Player ' + (i + 1);
-        UI.sfx.click();
+        cycleSeat(s, i);
         renderSetup();
+      });
+      el.addEventListener('keydown', function (ev) {
+        if (ev.target.tagName === 'INPUT') return;
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); cycleSeat(s, i); renderSetup(i); }
       });
       host.appendChild(el);
     });
+    if (focusIdx !== undefined && host.children[focusIdx]) host.children[focusIdx].focus();
     host.querySelectorAll('input').forEach(function (inp) {
       inp.addEventListener('input', function () {
         plan[+inp.dataset.i].name = (inp.value || 'Player').slice(0, 10);
