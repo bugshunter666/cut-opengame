@@ -16,10 +16,10 @@
   ];
 
   const EVENTS = [
-    { id: 'fence',   text: 'The fence takes a tenth off the top.',        loot: -0.10 },
-    { id: 'inside',  text: 'An inside man shoves $30k extra in the bag.',  loot: 30000 },
-    { id: 'buyer',   text: 'The buyer pays up front, in cash. +$40k.',     loot: 40000 },
-    { id: 'lawyer',  text: 'The lawyer wants his envelope. −$20k.',        loot: -20000 },
+    { id: 'fence',   text: 'The fence takes a tenth off the top.',        lootPct: -0.10 },
+    { id: 'inside',  text: 'An inside man shoves $30k extra in the bag.',  lootAdd: 30000 },
+    { id: 'buyer',   text: 'The buyer pays up front, in cash. +$40k.',     lootAdd: 40000 },
+    { id: 'lawyer',  text: 'The lawyer wants his envelope. −$20k.',   lootAdd: -20000 },
     { id: 'quiet',   text: 'A quiet week. One lamp of heat goes out.',     heat: -1 }
   ];
 
@@ -177,8 +177,10 @@
     st.event = null;
     if (roundIdx >= 1 && roundIdx <= 3 && Math.random() < 0.75) {
       st.event = pick(EVENTS);
-      if (st.event.loot !== undefined) {
-        st.loot = round1k(st.loot * (1 + st.event.loot));
+      if (st.event.lootPct !== undefined) {
+        st.loot = round1k(st.loot * (1 + st.event.lootPct));
+      } else if (st.event.lootAdd !== undefined) {
+        st.loot = round1k(st.loot + st.event.lootAdd);
       } else if (st.event.heat !== undefined) {
         st.heat = clamp(st.heat + st.event.heat, 0, MAX_HEAT);
       }

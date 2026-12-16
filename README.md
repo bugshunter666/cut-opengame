@@ -43,6 +43,6 @@ It needs Chrome at `/usr/bin/google-chrome`. Set `MODE=coop` to play a crew that
 
 ## Measured on this build
 
-Local run, headless Chrome at 1920x1080: 59 to 60fps on the table and reveal beats, page load 94 to 126ms, first frame around 143 to 163ms, no console errors, no failed requests, the full phase sequence roles, intro, promise, cut, locked, demand, call, point, reveal, result, between (five times), over. The document fits the viewport at all five sizes with nothing outside it. A full game creates roughly 350 Web Audio nodes for effects, table babble and music.
+Local runs, headless Chrome at 1920x1080: 58 to 60fps on the table and reveal beats, page load 94 to 147ms, first frame 143 to 163ms, no console errors, no failed requests, the full phase sequence roles, intro, promise, cut, locked, demand, call, point, reveal, result, between (five times), over. The document fits the viewport at all five sizes with nothing outside it. A full game creates roughly 350 Web Audio nodes for effects, table babble and music. Four hundred dealt jobs put the bag between $100,000 and $240,000, which matches each job tag and the event printed on the job slip.
 
 OpenGame's own review is a separate check and it is not reproduced here.
