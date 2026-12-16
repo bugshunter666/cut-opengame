@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUT — a game of greed and broken promises</title>
+<meta name="description" content="CUT is a hot-seat party game for 2 to 6 players on one keyboard. Promise your cut of the job. Then take it. Call out the liars, keep the crew together, or take what you can and watch it fall apart.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="grain"></div>
+<div id="vignette"></div>
+<canvas id="fx"></canvas>
+
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <span class="logo">CUT</span>
+      <span class="tag" id="jobTag">A PARTY GAME OF GREED</span>
+    </div>
+    <div class="hud-mid">
+      <div class="hud-stat"><label>In the bag</label><b id="lootVal">$0</b></div>
+      <div class="hud-stat"><label>Crew fund</label><b id="fundVal">$0</b></div>
+    </div>
+    <div class="hud-right">
+      <div class="heat"><label>Heat</label>
+        <div class="lamps" id="lamps"><i></i><i></i><i></i></div>
+      </div>
+      <button class="icon-btn" id="muteBtn" title="Sound (M)" aria-label="Toggle sound">&#9835;</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div class="table-surface"></div>
+    <section class="screen on" id="screen-title">
+      <div class="title-hook">Promise your cut. Then take it. Then point at the liar.</div>
+      <div class="title-kicker">A hot-seat game for 2&ndash;6 players</div>
+      <div class="title-main">C<span>U</span>T</div>
+      <div class="crew" id="titleCrew"></div>
+      <p class="title-sub">
+        One job. One bag of money. Everyone promises a fair share out loud, then everyone takes one in secret.<br>
+        If the cuts fit, the crew gets paid and what's left goes in the <b>crew fund</b>.
+        If they don't, <b>nobody</b> gets a cent and the heat goes up.<br>
+        Call out the liars. Everyone has a private angle. Five jobs, one bag at a time.
+      </p>
+      <div class="start-row">
+        <button class="btn primary" id="btnStart">Start a job</button>
+        <button class="btn" id="btnHow">How to play</button>
+      </div>
+      <p class="hint">Everyone on one keyboard &middot; mouse optional &middot; <kbd>Space</kbd> to continue</p>
+      <p class="hint faint">MADE FOR OPENGAME GAME JAM #1 &middot; ART, SOUND AND CODE MADE FOR THIS BUILD</p>
+    </section>
+
+    <section class="screen" id="screen-setup">
+      <div class="setup-title">Who's in the crew?</div>
+      <p class="hint">Click a seat to switch it between a person and a bot. 2 to 6 seats.</p>
+      <div class="seat-grid" id="seatGrid"></div>
+      <div class="start-row">
+        <button class="btn ghost" id="btnBackTitle">Back</button>
+        <button class="btn primary" id="btnDeal">Take the job</button>
+      </div>
+      <p class="hint">Solo? Keep one seat for yourself and let the bots fill the rest.</p>
+    </section>
+
+    <section class="screen" id="screen-table">
+      <div class="cards" id="cards"></div>
+      <div class="jobcard" id="jobCard">
+        <div class="jc-stamp" id="jcStamp">JOB</div>
+        <div class="jc-kicker" id="jcKicker">JOB ONE</div>
+        <div class="jc-title" id="jcTitle">THE DRY RUN</div>
+        <div class="jc-loot" id="jcLoot">$80,000</div>
+        <div class="jc-note" id="jcNote"></div>
+      </div>
+      <div class="center" id="center">
+        <div class="prompt" id="centerPrompt">The job</div>
+        <div class="big gold" id="centerBig">$0</div>
+        <div class="pile" id="pile"></div>
+        <div class="pot" id="pot">
+          <div class="pot-track" id="potTrack"></div>
+          <div class="pot-cap"><span id="meterLeft">$0 promised</span><span id="meterRight">$0 in the bag</span></div>
+          <div class="pot-note" id="potNote"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-over">
+      <div class="title-kicker" id="overKicker">The crew splits up</div>
+      <div class="setup-title" id="overTitle">Final take</div>
+      <div class="over-quote" id="overQuote"></div>
+      <div class="final-list" id="finalList"></div>
+      <div class="role-list" id="roleList"></div>
+      <div class="log" id="logBox"></div>
+      <div class="start-row">
+        <button class="btn primary" id="btnAgain">Run it again</button>
+        <button class="btn ghost" id="btnHome">Title</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="bar">
+    <div id="barLeft"><span class="hint" id="barHint"></span></div>
+    <div id="barRight">
+      <button class="btn" id="btnMinus" title="Less">&minus;</button>
+      <button class="btn" id="btnPlus" title="More">+</button>
+      <button class="btn primary" id="btnConfirm">Confirm</button>
+      <button class="btn ghost" id="btnHow2">How to play</button>
+    </div>
+  </footer>
+</div>
+
+<svg id="pointLayer" aria-hidden="true"></svg>
+
+<div id="curtain">
+  <div class="curtain-portrait" id="curtainPortrait"></div>
+  <div class="who" id="curtainWho">Pass the keyboard to</div>
+  <div class="name" id="curtainName">Player</div>
+  <div class="role-slot" id="curtainRole"></div>
+  <div class="cut" id="curtainCut">$0</div>
+  <div class="hint" id="curtainHint"></div>
+  <div class="hint" id="curtainKeys"></div>
+  <button class="btn primary" id="curtainBtn">Continue</button>
+</div>
+
+<div id="stamp"><div id="stampText">PAID</div></div>
+
+<div id="howto">
+  <div class="sheet">
+    <h2>How to play CUT</h2>
+    <p>Two to six players, one keyboard, one screen. You all run a crew. Every job puts one bag of money on
+      the table. Each of you says out loud what cut you are taking. Then each of you sets your real cut in
+      private. All the cuts are flipped together.</p>
+    <h3>The rule that matters</h3>
+    <ul>
+      <li><b>The cuts fit</b> &mdash; everyone keeps exactly what they took, and the money nobody took goes into the <b>crew fund</b>.</li>
+      <li><b>The cuts don't fit</b> &mdash; the deal collapses. Nobody gets a cent, the fund doesn't grow, and <b>heat</b> goes up.</li>
+      <li><b>Three heat</b> and the job is over. Everyone walks with what they banked, and the crew fund is lost.</li>
+    </ul>
+    <h3>The call-out</h3>
+    <p>Once every cut is locked, the table gets one question: <b>who took more than they promised?</b>
+      Point at a name. A right call is worth <b>cred</b>. A wrong one costs you cred, and everyone remembers it.</p>
+    <h3>Cred and the fund</h3>
+    <p>Take less than or exactly what you promised and you gain <b>cred</b>. Take more and you lose it.
+      After the last job, <b>the crew fund goes to whoever has the most cred</b>. A liar can out-earn the table
+      and still hand the fund to somebody else.</p>
+    <h3>Twists</h3>
+    <p>Jobs two, three and four each change one rule, and the job slip tells you which before you commit:
+      <b>Blind job</b> &mdash; nobody sees a promise until every promise is in.
+      <b>Snitch's cut</b> &mdash; what nobody took goes to the best call-out instead of the crew fund.
+      <b>Low ball</b> &mdash; what nobody took goes to the smallest taker instead of the crew fund.
+      Jobs one and five are always straight.</p>
+    <h3>Your angle</h3>
+    <p>Every player is dealt a private angle that pays out at the end: the Professional is paid for keeping their
+      word, the Snake is paid per lie, the Muscle for the biggest cut, the Fixer for right call-outs, the Ghost for
+      never being the biggest taker in a paid job, the Anchor for keeping the crew in business.
+      You never know who is playing which one &mdash; and neither does anyone else.</p>
+    <h3>Keys</h3>
+    <table>
+      <tr><td>&larr; &rarr;</td><td>Change the number by $1,000 (hold <kbd>Shift</kbd> for $5,000), or pick a name at the call-out</td></tr>
+      <tr><td>Space / Enter</td><td>Confirm &mdash; promise, lock your cut, point, continue</td></tr>
+      <tr><td>M</td><td>Mute</td></tr>
+      <tr><td>Esc</td><td>Back to title</td></tr>
+    </table>
+    <h3>Playing in a room</h3>
+    <p>When it's someone's turn to set their cut, the screen hides everything and shows only their number.
+      Everyone else looks away, the player sets the number, and the next player takes the keyboard.
+      Play nice: the game can't stop you peeking, but the money can.</p>
+    <div class="start-row"><button class="btn primary close" id="btnHowClose">Got it</button></div>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script src="talk.js"></script>
+<script src="ui.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "cut-opengame",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CUT, a hot-seat party game about promises and lies. OpenGame jam entry.",
+  "scripts": {
+    "check": "node tools/playthrough.js . ./shots"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}
